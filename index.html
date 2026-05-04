@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eli &amp; Shailyn · 24 May 2026</title>
+  <meta name="description" content="Eli & Shailyn Rivera are getting married on May 24, 2026. In place of a registry, our honeymoon fund." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cormorant+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────────
+       VARIABLES
+       ───────────────────────────────────────────── */
+    :root {
+      --ivory:           #f4ecdb;
+      --cream:           #ede2c8;
+      --stone:           #ddd0b1;
+      --terracotta:      #a44d2c;
+      --terracotta-dark: #80391d;
+      --olive:           #5d6240;
+      --gold:            #a48652;
+      --ink:             #2a241e;
+      --ink-soft:        #4a4036;
+      --ink-mute:        #6a5e51;
+
+      --ff-display: 'Italiana', serif;
+      --ff-serif:   'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+      --ff-caps:    'Cormorant SC', 'Cormorant Garamond', serif;
+
+      --max:        1240px;
+      --gutter:     clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET / BASE
+       ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--ff-serif);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    /* paper-grain overlay over the whole page (very subtle) */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITIES
+       ───────────────────────────────────────────── */
+    .label {
+      font-family: var(--ff-caps);
+      font-weight: 400;
+      font-size: 0.74rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+    }
+    .chapter {
+      position: absolute;
+      top: 2.5rem;
+      left: var(--gutter);
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      color: var(--terracotta);
+      opacity: 0.85;
+    }
+    .ornament {
+      display: inline-block;
+      width: 110px;
+      height: 10px;
+      color: currentColor;
+    }
+    .rule {
+      display: block;
+      width: 64px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO
+       ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      height: 100vh;
+      min-height: 720px;
+      color: var(--ivory);
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem var(--gutter);
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url('e%26s-109.jpg');
+      background-size: cover;
+      background-position: center 62%;
+      transform: scale(1.04);
+      animation: kenburns 18s ease-out forwards;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(20, 14, 8, 0.18) 0%, rgba(20, 14, 8, 0.55) 80%),
+        linear-gradient(rgba(38, 28, 18, 0.30), rgba(38, 28, 18, 0.42));
+    }
+    .hero__top {
+      position: absolute;
+      top: 2.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeUpCentered 1.4s 0.2s ease forwards;
+      color: rgba(244, 236, 219, 0.82);
+      white-space: nowrap;
+    }
+    .hero__corner-l, .hero__corner-r {
+      position: absolute;
+      top: 2.4rem;
+      font-family: var(--ff-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      color: rgba(244, 236, 219, 0.75);
+      opacity: 0;
+      animation: fadeUp 1.4s 0.2s ease forwards;
+    }
+    .hero__corner-l { left: var(--gutter); }
+    .hero__corner-r { right: var(--gutter); }
+
+    .hero__names {
+      font-family: var(--ff-display);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 14.5vw, 12rem);
+      line-height: 0.95;
+      letter-spacing: 0.005em;
+      opacity: 0;
+      animation: fadeUp 1.6s 0.55s ease forwards;
+    }
+    .hero__names .amp {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.72em;
+      letter-spacing: 0;
+      vertical-align: 0.06em;
+      margin: 0 0.22em;
+      color: rgba(244, 236, 219, 0.78);
+    }
+    .hero__divider {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin: 2.1rem 0 1.6rem;
+      opacity: 0;
+      animation: fadeUp 1.4s 1.05s ease forwards;
+    }
+    .hero__divider .line {
+      width: 56px;
+      height: 1px;
+      background: rgba(244, 236, 219, 0.55);
+    }
+    .hero__divider .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(244, 236, 219, 0.7);
+    }
+    .hero__date {
+      font-family: var(--ff-caps);
+      font-size: 0.86rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(244, 236, 219, 0.92);
+      opacity: 0;
+      animation: fadeUp 1.4s 1.3s ease forwards;
+    }
+    .hero__sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      margin-top: 1.6rem;
+      color: rgba(244, 236, 219, 0.78);
+      opacity: 0;
+      animation: fadeUp 1.4s 1.6s ease forwards;
+    }
+    .hero__scroll {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      opacity: 0;
+      animation: fadeUpCentered 1.4s 2s ease forwards;
+      color: rgba(244, 236, 219, 0.65);
+      text-decoration: none;
+    }
+    .hero__scroll .label { font-size: 0.65rem; }
+    .hero__scroll .stem {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, rgba(244,236,219,0.6), rgba(244,236,219,0));
+      animation: drip 2.4s 3s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUpCentered {
+      from { opacity: 0; transform: translate(-50%, 22px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+    @keyframes kenburns {
+      to { transform: scale(1.0); }
+    }
+    @keyframes drip {
+      0%, 100% { transform: scaleY(1); transform-origin: top; }
+      50%      { transform: scaleY(0.4); transform-origin: top; }
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION SHELL
+       ───────────────────────────────────────────── */
+    section {
+      position: relative;
+      padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s cubic-bezier(.2,.6,.2,1), transform 1.2s cubic-bezier(.2,.6,.2,1);
+      will-change: opacity, transform;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─────────────────────────────────────────────
+       I. STORY
+       ───────────────────────────────────────────── */
+    .story { max-width: var(--max); margin: 0 auto; }
+    .story__grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      align-items: center;
+    }
+    .story__text { max-width: 480px; }
+    .story__label {
+      color: var(--terracotta);
+      margin-bottom: 1.6rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .story__label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+    .story__heading {
+      font-family: var(--ff-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: 0.005em;
+      margin-bottom: 1.8rem;
+      color: var(--ink);
+    }
+    .story__heading em {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+    }
+    .story__body p {
+      font-size: 1.13rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 1.3rem;
+    }
+    .story__body p:first-of-type::first-letter {
+      font-family: var(--ff-display);
+      font-size: 4.2rem;
+      float: left;
+      line-height: 0.9;
+      margin: 0.18em 0.12em -0.05em -0.04em;
+      color: var(--terracotta);
+    }
+    .story__sig {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-top: 1.5rem;
+      letter-spacing: 0.01em;
+    }
+    .story__image {
+      position: relative;
+      align-self: stretch;
+    }
+    .story__image .frame {
+      position: absolute;
+      inset: -1.5rem -1.5rem auto auto;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--terracotta);
+      z-index: 0;
+      transform: translate(1.6rem, 1.6rem);
+    }
+    .story__image img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      filter: contrast(1.02) saturate(0.96);
+    }
+    .story__caption {
+      position: relative;
+      z-index: 1;
+      margin-top: 1rem;
+      font-family: var(--ff-caps);
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      text-align: right;
+    }
+
+    /* ─────────────────────────────────────────────
+       II. ITALY / HONEYMOON
+       ───────────────────────────────────────────── */
+    .italy {
+      background: var(--cream);
+      text-align: center;
+      overflow: hidden;
+    }
+    .italy::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(164, 134, 82, 0.10), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(164, 77, 44, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .italy__inner {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .italy__label {
+      color: var(--terracotta);
+      margin-bottom: 1.8rem;
+    }
+    .italy__heading {
+      font-family: var(--ff-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 7.5vw, 6rem);
+      line-height: 1;
+      letter-spacing: 0.005em;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+    .italy__heading .accent {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+    }
+    .italy__sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.25rem;
+      color: var(--ink-soft);
+      margin: 0 auto 3.2rem;
+      max-width: 540px;
+      letter-spacing: 0.015em;
+    }
+    .italy__lead {
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      margin-bottom: 2.6rem;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+    .dreams {
+      list-style: none;
+      margin: 3rem auto 3.5rem;
+      padding: 2.4rem 0;
+      border-top: 1px solid rgba(164, 77, 44, 0.25);
+      border-bottom: 1px solid rgba(164, 77, 44, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      max-width: 520px;
+    }
+    .dreams li {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+    .dreams li::before {
+      content: '— ';
+      color: var(--terracotta);
+      font-style: normal;
+      margin-right: 0.2em;
+    }
+    .cta {
+      position: relative;
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 1.25rem 2.8rem;
+      background: var(--terracotta);
+      color: var(--ivory);
+      font-family: var(--ff-caps);
+      font-size: 0.82rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--terracotta);
+      transition: background 0.5s ease, color 0.5s ease, letter-spacing 0.5s ease, transform 0.5s ease;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--terracotta-dark);
+      transform: translateY(101%);
+      transition: transform 0.55s cubic-bezier(.2,.7,.2,1);
+      z-index: 0;
+    }
+    .cta span { position: relative; z-index: 1; }
+    .cta:hover::before { transform: translateY(0); }
+    .cta:hover {
+      letter-spacing: 0.42em;
+      transform: translateY(-2px);
+    }
+    .cta__handle {
+      display: block;
+      margin-top: 1.4rem;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-mute);
+      letter-spacing: 0.04em;
+    }
+    .italy__note {
+      margin-top: 3rem;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-mute);
+      letter-spacing: 0.02em;
+    }
+
+    /* ─────────────────────────────────────────────
+       III. GRATITUDE
+       ───────────────────────────────────────────── */
+    .gratitude { max-width: var(--max); margin: 0 auto; }
+    .gratitude__grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      align-items: center;
+    }
+    .gratitude__image {
+      position: relative;
+    }
+    .gratitude__image .frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--olive);
+      transform: translate(-1.6rem, -1.6rem);
+      z-index: 0;
+    }
+    .gratitude__image img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      filter: contrast(1.02);
+    }
+    .gratitude__text { max-width: 480px; }
+    .gratitude__label {
+      color: var(--olive);
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .gratitude__label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+    .gratitude__heading {
+      font-family: var(--ff-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 6vw, 4.8rem);
+      line-height: 1;
+      letter-spacing: 0.005em;
+      color: var(--terracotta);
+      margin-bottom: 1.6rem;
+    }
+    .gratitude__body {
+      font-size: 1.13rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 1.8rem;
+    }
+    .gratitude__body em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+    .gratitude__sig {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .gratitude__sig::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--ink-mute);
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+       ───────────────────────────────────────────── */
+    footer {
+      padding: 3rem var(--gutter) 3.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(42, 36, 30, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer__mark {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.18em;
+      color: var(--ink);
+    }
+    .footer__line {
+      font-family: var(--ff-caps);
+      font-size: 0.7rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .footer__credit {
+      margin-top: 1.4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(42, 36, 30, 0.08);
+      font-family: var(--ff-caps);
+      font-size: 0.62rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: rgba(106, 94, 81, 0.7);
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .footer__credit a {
+      color: var(--terracotta);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s ease, color 0.4s ease;
+    }
+    .footer__credit a:hover {
+      border-bottom-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+       ───────────────────────────────────────────── */
+    @media (max-width: 880px) {
+      .hero__corner-l, .hero__corner-r { display: none; }
+      .hero__bg { background-position: center 58%; }
+      .story__grid,
+      .gratitude__grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      .gratitude__image { order: 2; }
+      .gratitude__text  { order: 1; }
+      .story__image .frame,
+      .gratitude__image .frame { display: none; }
+      .dreams { padding: 2rem 0; }
+      .dreams li { font-size: 1.2rem; }
+      .chapter { top: 1.5rem; font-size: 0.9rem; }
+    }
+    @media (max-width: 540px) {
+      body { font-size: 17px; }
+      .hero__top { top: 1.6rem; }
+      .hero__date { letter-spacing: 0.32em; font-size: 0.78rem; }
+      .cta { padding: 1.1rem 1.8rem; letter-spacing: 0.3em; font-size: 0.76rem; }
+      .cta:hover { letter-spacing: 0.34em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO ─── -->
+  <header class="hero" role="banner" aria-label="Eli and Shailyn's wedding">
+    <div class="hero__bg" aria-hidden="true"></div>
+
+    <span class="hero__corner-l">N°&nbsp;01</span>
+    <span class="hero__corner-r">MMXXVI</span>
+    <span class="hero__top label">Matrimonio &nbsp;·&nbsp; Tuscany Bound</span>
+
+    <h1 class="hero__names">
+      Eli <span class="amp">&amp;</span> Shailyn
+    </h1>
+
+    <div class="hero__divider" aria-hidden="true">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+
+    <p class="hero__date">XXIV&nbsp;&nbsp;·&nbsp;&nbsp;May&nbsp;&nbsp;·&nbsp;&nbsp;MMXXVI</p>
+    <p class="hero__sub">una vita insieme</p>
+
+    <a href="#story" class="hero__scroll" aria-label="Scroll to story">
+      <span class="label">scroll</span>
+      <span class="stem" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <!-- ─── I. STORY ─── -->
+  <section class="story reveal" id="story" aria-labelledby="story-h">
+    <span class="chapter">I.</span>
+    <div class="story__grid">
+      <div class="story__text">
+        <span class="label story__label">A note from us</span>
+        <h2 class="story__heading" id="story-h">
+          Cari amici,<br />in place of <em>gifts</em> —
+        </h2>
+        <div class="story__body">
+          <p>
+            We're saving for an adventure. This September — the fourth to the twentieth — we'll be wandering through Italy together: long mornings on the Amalfi coast, slow afternoons in Florence, evenings in Tuscany with too much red wine and far too many plates of pasta.
+          </p>
+          <p>
+            Your presence on the twenty-fourth is the only gift we truly ask for. But for those moved to send us off with something more, our honeymoon fund is below. Every contribution, however small, becomes a memory we'll carry the rest of our lives.
+          </p>
+        </div>
+        <p class="story__sig">— with love, Eli &amp; Shailyn</p>
+      </div>
+
+      <figure class="story__image">
+        <span class="frame" aria-hidden="true"></span>
+        <img src="e%26s-11.JPG" alt="Eli and Shailyn at sunset, smiling at each other" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─── II. HONEYMOON ─── -->
+  <section class="italy reveal" id="honeymoon" aria-labelledby="italy-h">
+    <span class="chapter">II.</span>
+    <div class="italy__inner">
+      <span class="label italy__label">Verso l'Italia</span>
+      <h2 class="italy__heading" id="italy-h">
+        The <span class="accent">Honeymoon</span> Fund
+      </h2>
+      <p class="italy__sub">
+        Seventeen days, the fourth through the twentieth of September. From Milan and Turin to the Amalfi coast, with Florence, Venice, and quiet stretches of Tuscan countryside in between.
+      </p>
+
+      <p class="italy__lead">
+        If you'd like to send us off with something extra, your gift becomes —
+      </p>
+
+      <ul class="dreams" aria-label="Honeymoon highlights your gift supports">
+        <li>an aperitivo on a Milan terrace</li>
+        <li>a long lunch in Florence</li>
+        <li>an afternoon in a Chianti vineyard</li>
+        <li>an espresso in a Turin café</li>
+        <li>a glass of wine along the Arno</li>
+        <li>a sunset gondola in Venice</li>
+        <li>a slow morning in Positano</li>
+      </ul>
+
+      <a class="cta" href="https://venmo.com/u/eliandshayrivera" target="_blank" rel="noopener noreferrer">
+        <span>Contribute via Venmo</span>
+      </a>
+      <span class="cta__handle">@eliandshayrivera</span>
+
+      <p class="italy__note">grazie di cuore — from the bottom of our hearts</p>
+    </div>
+  </section>
+
+  <!-- ─── III. GRATITUDE ─── -->
+  <section class="gratitude reveal" id="thanks" aria-labelledby="thanks-h">
+    <span class="chapter">III.</span>
+    <div class="gratitude__grid">
+      <figure class="gratitude__image">
+        <span class="frame" aria-hidden="true"></span>
+        <img src="e%26s-80.jpg" alt="Eli and Shailyn sitting on a park bench in black and white" loading="lazy" />
+      </figure>
+      <div class="gratitude__text">
+        <span class="label gratitude__label">A presto</span>
+        <h2 class="gratitude__heading" id="thanks-h">Grazie mille.</h2>
+        <p class="gratitude__body">
+          Thank you for being part of our story — for the laughter, the love, and for celebrating with us as we begin this <em>next chapter</em> together. We can't wait to come back with stories, photographs, and probably a little more olive oil than the suitcase can hold.
+        </p>
+        <p class="gratitude__sig">Eli &amp; Shailyn &nbsp;·&nbsp; May MMXXVI</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span class="footer__mark">E &amp; S</span>
+    <span class="footer__line">24 · 05 · 2026 &nbsp;·&nbsp; Made with love</span>
+    <small class="footer__credit">
+      Website designed by
+      <a href="https://deadendcreative.co" target="_blank" rel="noopener noreferrer">Deadend Creative</a>
+    </small>
+  </footer>
+
+  <script>
+    // Reveal sections on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
